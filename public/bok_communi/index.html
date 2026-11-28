@@ -67,14 +67,17 @@ h2{font-size:clamp(30px,4.2vw,50px);font-weight:700;line-height:1.22;letter-spac
 .btn .nb svg{width:15px;height:15px}
 .btn .nb img{width:100%;height:100%;object-fit:cover;display:block}
 .side{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:28px}
-.photo{width:min(240px,46vw);aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--track);border:1px solid var(--line)}
+.pcard{width:min(240px,46vw);display:flex;flex-direction:column;gap:12px}
+.cred{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--muted);text-align:right}
+.cred li+li{margin-top:2px}
+.photo{width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--track);border:1px solid var(--line)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .clock{text-align:right}
 .clock .t{font-size:clamp(60px,9vw,92px);font-weight:200;line-height:1;letter-spacing:-.04em;color:var(--acc);font-variant-numeric:tabular-nums}
 .clock .s{margin-top:10px;font-size:15px;color:var(--muted)}
 .hero .rb{--h:16px}
 .hero>.wrap{width:100%}
-@media (max-width:820px){.hero .main{grid-template-columns:minmax(0,1fr);gap:40px}.side{justify-self:start;align-items:flex-start}.clock{text-align:left}.clock .t{font-size:56px}.hero .rb .ticks span:nth-child(even){visibility:hidden}}
+@media (max-width:820px){.hero .main{grid-template-columns:minmax(0,1fr);gap:40px}.side{justify-self:start;align-items:flex-start}.clock{text-align:left}.cred{text-align:left}.clock .t{font-size:56px}.hero .rb .ticks span:nth-child(even){visibility:hidden}}
 .show-sec{position:relative;height:260svh}
 .show-pin{position:sticky;top:0;height:100svh;overflow:clip}
 .show-intro{position:absolute;top:12svh;left:0;right:0;text-align:center;padding-inline:24px;font-size:clamp(20px,2.6vw,28px);line-height:1.55;letter-spacing:-.025em}
@@ -105,6 +108,7 @@ h2{font-size:clamp(30px,4.2vw,50px);font-weight:700;line-height:1.22;letter-spac
 .facts dt{color:var(--muted);font-size:15px;padding-right:32px;white-space:nowrap}
 .facts dd{font-weight:500}
 .facts dd span{color:var(--muted);font-weight:400}
+.facts dd .sub{display:block;margin-top:4px;font-size:15px}
 .logos{display:flex;flex-wrap:wrap;gap:10px}
 .lg{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s}
 .lg:hover{transform:translateY(-2px);border-color:var(--acc)}
@@ -189,6 +193,9 @@ a.card:hover .go svg{transform:translateX(5px)}
 .tl .lnk svg{width:16px;height:16px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plan .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.plan .pl{flex:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden}
+.plan .pl img{width:72%;height:72%;object-fit:contain;display:block}
 .plan .fmt{font-size:13px;font-weight:700;color:var(--acc-d);background:color-mix(in srgb,var(--acc) 12%,transparent);align-self:flex-start;padding:3px 10px;border-radius:20px}
 .plan h3{margin:4px 0 0;font-size:19px;line-height:1.4;letter-spacing:-.02em}
 .plan p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65}
@@ -231,14 +238,15 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 <div>
 <h1 class="name">임명호</h1>
 <div class="latin" id="latin">LIM MYEONGHO</div>
-<p class="facts-line"><b>중앙대학교 경제학부</b> · 투자자산운용사 · <span style="white-space:nowrap">KB-YMCA</span> 경제교육 봉사단 폴라리스+</p>
+<p class="facts-line"><b>중앙대학교 경제학부</b></p>
 <div class="acts">
 <a class="btn pri" href="#works">금요강좌 글 보기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 <a class="btn" id="blogBtn" href="https://blog.naver.com/acidred-" target="_blank" rel="noopener"><span class="nb" id="blogMark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3-7.5 7.5H3v-3z"/><path d="M9 4l3 3"/></svg></span>네이버 블로그</a>
 </div>
 </div>
 <div class="side">
-<div class="photo" id="profile" hidden></div>
+<div class="pcard"><div class="photo" id="profile" hidden></div>
+<ul class="cred"><li>투자자산운용사</li><li><span style="white-space:nowrap">KB-YMCA 경제교육 봉사단</span><br>폴라리스+ 27기</li></ul></div>
 <div class="clock"><div class="t" data-clk>2026.07</div><div class="s" data-cap>한은금요강좌 1041회</div></div>
 </div>
 </div>
@@ -271,12 +279,12 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 <div class="body">
 <p class="ey" data-rv>소개</p>
 <h2 data-rv>한 문장으로 설명할 수 있을 때까지 공부합니다.</h2>
-<p data-rv>글을 쓰기 전에 독자가 던질 질문의 순서부터 정하고, 각 질문에 한 문장으로 답할 수 있을 때까지 공부합니다. 유행하는 형식보다 오래 남는 것은 전달자가 내용을 제대로 이해하고 있다는 느낌이라고 믿습니다.</p>
+<p data-rv>콘텐츠를 기획하기 전에 독자가 던질 질문의 순서부터 정하고, 각 질문에 한 문장으로 답할 수 있을 때까지 공부합니다. 유행하는 형식보다 오래 남는 것은 전달자가 내용을 제대로 이해하고 있다는 느낌이라고 믿습니다.</p>
 <p data-rv>한국은행 강의실에서 들은 이야기는 블로그 글로, 경제학 수업에서 배운 개념은 초등학생 교실의 수업으로, 팀 발표는 짧은 영상으로 다시 설명해 왔습니다.</p>
 <dl class="facts" data-rv>
 <dt>학력</dt><dd>중앙대학교 경제학부 <span>재학</span></dd>
 <dt>자격</dt><dd>투자자산운용사</dd>
-<dt>한국은행</dt><dd>한은금요강좌 929회 · 1041회 <span>2023.07 첫 참여 · 2026.07 재참여</span></dd>
+<dt>한국은행</dt><dd>한은금요강좌 929회 · 1041회 <span>2023.07 첫 참여 · 2026.07 재참여</span><span class="sub">현장 후기·해설 블로그 포스팅 3편 · 누적 조회수 200+</span></dd>
 <dt>활동</dt><dd>KB-YMCA 경제교육 봉사단 폴라리스+ 27기 <span>서울</span></dd>
 <dt>채널</dt><dd>네이버 블로그 <span>월 조회 약 1,000회</span></dd>
 <dt>제작 도구</dt><dd>영상·사진·디자인 편집 <span>릴스, 카드뉴스, 자막 숏폼</span></dd>
@@ -328,8 +336,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 <div class="mark"><div class="t">2027.06</div><div class="s">3기 활동 마무리</div></div>
 <div class="body">
 <p class="ey" data-rv>연락</p>
-<h2 data-rv>공부하고 이해한 내용을 나누는 즐거움을 이어가고 싶습니다.</h2>
-<p data-rv>한국은행 대학생 커뮤니케이터 3기에 지원합니다. 아래로 연락 주시면 빠르게 답하겠습니다.</p>
+<h2 data-rv>정확하게, 그리고 친근하게 한국은행을 전하겠습니다.</h2>
+<p data-rv>기대인플레이션은 안정적으로 앵커링되어야 하지만, 커뮤니케이터에 대한 기대만큼은 상향 조정되어도 좋다고 생각합니다. 그 이유를 만들어 내는 3기 커뮤니케이터가 되겠습니다.</p>
 <div class="links" id="links" data-rv></div>
 </div>
 </div>
@@ -362,22 +370,25 @@ const LOGOS = {
 };
 const WORKS = [
  {art:'review', when:'2026.07', live:false, status:'발행', title:'한은금요강좌 1041회 현장 후기', desc:'3년 만에 다시 찾은 금요강좌의 현장 분위기와 물가안정목표제 강의 내용, 신청 방법까지 처음 가는 사람의 눈높이로 정리했습니다.', tags:'한국은행 · 블로그 후기', link:'review', go:'글 보기'},
+ {art:'short', fit:'phone', views:'1.9만', badge:'우수상', when:'2026.04', live:false, status:'완료', title:'EIC 46기 경제토론대회 현장스케치', desc:'경제토론대회에 팀장으로 나가 <strong>우수상</strong>을 받았고, 현장과 발표를 자막 숏폼으로 만들어 <strong>조회수 1.9만 회</strong>를 기록했습니다.', tags:'콘텐츠 · 릴스 · 영상 편집', link:'reel', go:'릴스 보기'},
+ {art:'class', when:'2026.08 –', live:true, status:'활동 중', title:'초등학교 방문 경제교육', desc:'화폐·소비·저축·은행을 다루는 8차시 교안을 직접 고쳐, 서울 초등학교 교실에서 <strong>10회 이상</strong> 수업했습니다.', tags:'경제교육 · 폴라리스+ 27기', link:'', go:'3차시 「똑똑한 소비」 수업 장면'},
  {art:'anchor', when:'2026.08', live:false, status:'발행', title:'해설: 기대인플레이션의 앵커링', desc:'강의에서 생긴 궁금증을 이어서 공부했습니다. 앵커링을 친구들이 자주 쓰는 <strong>‘불안형·안정형’</strong>이라는 말로 풀어 ‘안정형 경제’로 설명했습니다.', tags:'한국은행 · 후속 학습', link:'anchor', go:'글 보기'},
  {art:'ecos', when:'2026.08', live:false, status:'발행', title:'해설: ECOS로 직접 그린 물가의 20년', desc:'ECOS 자료로 기대인플레이션 20년 추이와 <strong>물가목표 변천(9%→2%)</strong>을 직접 그래프로 그리고, 물가 관심도를 다룬 BOK 이슈노트를 함께 엮었습니다.', tags:'한국은행 · ECOS · 이슈노트', link:'ecos', go:'글 보기'},
- {art:'class', when:'2026.08 –', live:true, status:'활동 중', title:'초등학교 방문 경제교육', desc:'화폐·소비·저축·은행을 다루는 8차시 교안을 직접 고쳐, 서울 초등학교 교실에서 <strong>10회 이상</strong> 수업했습니다.', tags:'경제교육 · 폴라리스+ 27기', link:'', go:'3차시 「똑똑한 소비」 수업 장면'},
- {art:'insta', when:'2026 상반기', live:false, status:'완료', title:'팀 브랜드 ‘울림’ 인스타그램', desc:'EIC 46기에서 팀 브랜드 계정을 직접 개설해 두 달 만에 <strong>팔로워 631명</strong>, <strong>릴스 조회수 1만 회</strong>를 넘겼습니다.', tags:'콘텐츠 · 릴스 · 카드뉴스', link:'insta', go:'계정 보기'},
- {art:'short', fit:'phone', views:'1.9만', badge:'우수상', when:'2026.04', live:false, status:'완료', title:'EIC 46기 경제토론대회 현장스케치', desc:'경제토론대회에 팀장으로 나가 <strong>우수상</strong>을 받았고, 현장과 발표를 자막 숏폼으로 만들어 <strong>조회수 1.9만 회</strong>를 기록했습니다.', tags:'콘텐츠 · 릴스 · 영상 편집', link:'reel', go:'릴스 보기'}
+ {art:'insta', when:'2026 상반기', live:false, status:'완료', title:'팀 브랜드 ‘울림’ 인스타그램', desc:'EIC 46기에서 팀 브랜드 계정을 직접 개설해 두 달 만에 <strong>팔로워 631명</strong>, <strong>릴스 조회수 1만 회</strong>를 넘겼습니다.', tags:'콘텐츠 · 릴스 · 카드뉴스', link:'insta', go:'계정 보기'}
 ];
 const EXP = [
  {cat:'bok', when:'2023.07 · 2026.07', title:'한은금요강좌 929회 → 1041회', org:'한국은행 · 별관 대강당', pts:['2023년 7월, 학과 선배의 소개로 <strong>제929회 「실험경제학의 이해와 응용」</strong>에 처음 참여','3년 뒤 커뮤니케이터 인스타그램 소식을 보고 <strong>제1041회</strong>에 다시 찾음','물가안정목표제 강의를 <strong>현장 후기 1편과 해설 2편</strong>으로 블로그에 정리','지금도 검색을 통해 독자들이 꾸준히 찾아오는 글'], link:'review'},
  {cat:'edu', when:'2026.08 – 현재', title:'KB-YMCA 경제교육 봉사단 폴라리스+ 27기', org:'KB금융공익재단 · YMCA · 서울 지역 단원', logos:['polaris','kbf'], photos:[{src:'img/launch.webp',cap:'2026.08.28 · 서울 단원 통합발대식'},{src:'img/prep.webp',cap:'2026.08.27 · 연수 중 교구와 수업 자료 만들기'},{src:'img/class.webp',cap:'서울 초등학교 방문 경제교육'}], pts:['서울 지역 단원 <strong>20명</strong> 중 1명으로 선발','서울 소재 초등학교 <strong>10회 이상 방문 경제교육</strong>','듣는 사람에 맞춰 형식을 바꾸는 법을 대학 강의실과 초등학교 교실에서 익히는 중']},
  {cat:'content', when:'운영 중', title:'네이버 블로그 경제 기록', org:'개인 채널', pts:['시장과 경제 정책, 경제 강연 후기를 쉽게 풀어 게시','<strong>월 조회수 약 1,000회</strong>'], link:'blog'},
- {cat:'content', when:'2026 상반기', title:'EIC 46기 · 팀 브랜드 ‘울림’', org:'한국경제인협회(FKI) 대학생 경제 동아리', logos:['eic','fki'], photos:[{src:'img/debate.webp',cap:'2026.04.10 · 경제토론대회 팀장 발언 (FKI 컨퍼런스센터)'}], pts:['팀 브랜드 인스타그램을 개설해 두 달 만에 <strong>팔로워 631명, 릴스 조회수 1만 회</strong>','경제토론대회(2026.04.10, FKI 컨퍼런스센터) 팀장으로 <strong>우수상</strong>, 현장스케치 숏폼 <strong>조회수 1.9만 회</strong>'], link:'insta'}
+ {cat:'content', when:'2026 상반기', title:'EIC 46기 · 팀 브랜드 ‘울림’', org:'한국경제인협회(FKI) 대학생 경제 동아리', logos:['eic','fki'], photos:[{src:'img/debate.webp',cap:'2026.04.10 · 경제토론대회 팀장 발언 (FKI 컨퍼런스센터)'}], pts:['팀 브랜드 인스타그램을 개설해 두 달 만에 <strong>팔로워 631명, 릴스 조회수 1만 회</strong>','경제토론대회(2026.04.10, FKI 컨퍼런스센터) 팀장으로 <strong>우수상</strong>, 현장스케치 숏폼 <strong>조회수 1.9만 회</strong>'], link:'insta'},
+ {cat:'etc', when:'2025.11', title:'서산 20전투비행단 근무지원병 만기 전역', org:'공군 제20전투비행단 · 충남 서산', pts:[]}
 ];
+/* 계획 카드 로고: 파일을 img 폴더에 넣고 경로를 적으면 카드 오른쪽 위에 같은 크기로 표시됩니다. */
+const PLAN_LOGO = { bok:'img/logo-bok.png', insta:'img/logo-insta.png', notion:'img/logo-notion.png' };
 const PLANS = [
- {fmt:'카드뉴스 · 릴스', title:'연구 자료를 대학생의 질문으로', desc:'BOK 이슈노트와 보고서를 ‘왜?’로 시작하는 질문 순서로 풀어, 한 문장의 답으로 끝맺겠습니다.', src:'바탕: 금요강좌 해설 2편'},
- {fmt:'30초 릴스', title:'ECOS 통계를 직접 그린 그래프로', desc:'블로그에서 기대인플레이션 추이를 그렸던 것처럼, 경제통계를 직접 그래프로 그려 짧은 영상으로 전하겠습니다.', src:'바탕: ECOS 그래프 작업'},
- {fmt:'아카이브 제안', title:'필요할 때 다시 찾을 수 있게', desc:'링크트리를 확장해 주제별 게시물과 관련 자료, 경제교육 프로그램을 잇는 아카이브를 제안하고 싶습니다.', src:'바탕: 이 페이지를 직접 만든 경험'}
+ {logo:'bok', fmt:'카드뉴스 · 릴스', title:'연구 자료를 대학생의 질문으로', desc:'BOK 이슈노트와 보고서를 ‘왜?’로 시작하는 질문 순서로 풀어, 한 문장의 답으로 끝맺겠습니다.', src:'바탕: 금요강좌 해설 2편'},
+ {logo:'insta', fmt:'30초 릴스', title:'ECOS 통계를 직접 그린 그래프로', desc:'블로그에서 기대인플레이션 추이를 그렸던 것처럼, 경제통계를 직접 그래프로 그려 짧은 영상으로 전하겠습니다.', src:'바탕: ECOS 그래프 작업'},
+ {logo:'notion', fmt:'아카이브 제안', title:'필요할 때 다시 찾을 수 있게', desc:'링크트리를 확장해 주제별 게시물과 관련 자료, 경제교육 프로그램을 잇는 아카이브를 제안하고 싶습니다.', src:'바탕: 이 페이지를 직접 만든 경험'}
 ];
 const CATS = [['all','전체'],['bok','한국은행'],['edu','경제교육'],['content','콘텐츠']];
 /* 기록 시계: 7 = 2026.07 … 18 = 2027.06 (13부터는 3기 활동 기간, 계획) */
@@ -442,7 +453,7 @@ function sizePj() {
 }
 
 /* 계획 */
-$('#plans').innerHTML = PLANS.map(p => '<article class="plan" data-rv><span class="fmt">' + esc(p.fmt) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p><div class="src">' + esc(p.src) + '</div></article>').join('');
+$('#plans').innerHTML = PLANS.map(p => '<article class="plan" data-rv><div class="ph"><span class="fmt">' + esc(p.fmt) + '</span>' + (PLAN_LOGO[p.logo] ? '<span class="pl"><img src="' + esc(PLAN_LOGO[p.logo]) + '" alt="" loading="lazy"></span>' : '') + '</div><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p><div class="src">' + esc(p.src) + '</div></article>').join('');
 
 /* 활동 타임라인 + 탭 */
 const tl = $('[data-tl]'), tabs = $('.tabs'), ink = $('.tabs .ink');
@@ -450,7 +461,7 @@ tabs.insertAdjacentHTML('beforeend', CATS.map(([k, n]) => '<button class="tab" r
 let items = [];
 function renderExp(k) {
   const list = k === 'all' ? EXP : EXP.filter(e => e.cat === k);
-  tl.innerHTML = list.map(e => '<li><div class="when">' + esc(e.when) + '</div><h3>' + esc(e.title) + '</h3><p class="org">' + esc(e.org) + '</p>' + (e.logos ? '<div class="logos">' + e.logos.map(logo).join('') + '</div>' : '') + '<ul>' + e.pts.map(p => '<li>' + p + '</li>').join('') + '</ul>' + (e.photos ? '<div class="gal">' + e.photos.map(ph => '<figure><img src="' + esc(ph.src) + '" alt="' + esc(ph.cap) + '" loading="lazy" decoding="async"><figcaption>' + esc(ph.cap) + '</figcaption></figure>').join('') + '</div>' : '') + (e.link ? '<a class="lnk" href="' + esc(LINK[e.link]) + '" target="_blank" rel="noopener">바로 가기 ' + arrow + '</a>' : '') + '</li>').join('');
+  tl.innerHTML = list.map(e => '<li><div class="when">' + esc(e.when) + '</div><h3>' + esc(e.title) + '</h3><p class="org">' + esc(e.org) + '</p>' + (e.logos ? '<div class="logos">' + e.logos.map(logo).join('') + '</div>' : '') + (e.pts.length ? '<ul>' + e.pts.map(p => '<li>' + p + '</li>').join('') + '</ul>' : '') + (e.photos ? '<div class="gal">' + e.photos.map(ph => '<figure><img src="' + esc(ph.src) + '" alt="' + esc(ph.cap) + '" loading="lazy" decoding="async"><figcaption>' + esc(ph.cap) + '</figcaption></figure>').join('') + '</div>' : '') + (e.link ? '<a class="lnk" href="' + esc(LINK[e.link]) + '" target="_blank" rel="noopener">바로 가기 ' + arrow + '</a>' : '') + '</li>').join('');
   items = [...tl.children];
   $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k ? 'true' : 'false'));
   const on = $('#tab-' + k);
